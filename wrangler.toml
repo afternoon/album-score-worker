@@ -1,0 +1,7 @@
+name = "album-score"
+main = "album-score-worker.ts"
+compatibility_date = "2026-04-29"
+
+routes = [
+  { pattern = "score.ben2.com", custom_domain = true }
+]
