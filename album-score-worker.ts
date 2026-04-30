@@ -144,7 +144,7 @@ const CSS = `
     background: #1a1a1a;
     color: #c8c8c8;
     font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.4;
     padding: 32px;
   }
@@ -159,7 +159,7 @@ const CSS = `
   }
 
   h1 {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -167,7 +167,7 @@ const CSS = `
   }
 
   .bpm {
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: #ff6400;
@@ -195,7 +195,7 @@ const CSS = `
   }
 
   .track-number {
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.1em;
     color: #555;
@@ -204,7 +204,7 @@ const CSS = `
   }
 
   .track-name {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     color: #e8e8e8;
     letter-spacing: 0.04em;
@@ -218,7 +218,7 @@ const CSS = `
   }
 
   .param-key {
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: #555;
@@ -228,7 +228,7 @@ const CSS = `
   }
 
   .param-value {
-    font-size: 12px;
+    font-size: 13px;
     color: #b0b0b0;
   }
 
