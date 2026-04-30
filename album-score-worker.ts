@@ -90,34 +90,200 @@ const BPM_RANGE  = ["108–114","118–122","124–128","130–135","138–145",
 
 // ── Score generator ───────────────────────────────────────────────────────────
 
-function generateScore(): string {
+interface Track {
+  number: number;
+  name: string;
+  mood: [string, string];
+  instrument: string;
+  filter: string;
+  modulation: string;
+  texture: string;
+  space: string;
+  chords: string;
+  sequence: string;
+  groove: string;
+}
+
+interface Score {
+  albumTitle: string;
+  bpm: string;
+  tracks: Track[];
+}
+
+function generateScore(): Score {
   const albumTitle = randomName(8);
-  const lines: string[] = [];
-
-  lines.push(albumTitle);
-  lines.push("-".repeat(albumTitle.length));
-  lines.push(`BPM: ${pick(BPM_RANGE)}.`);
-  lines.push("");
-
+  const bpm = pick(BPM_RANGE);
   const trackCount = randInt(5, 11);
+  const tracks: Track[] = [];
 
   for (let i = 1; i <= trackCount; i++) {
-    const trackName = randomName(randInt(5, 12));
-    lines.push(`Track ${i}: ${trackName}`);
-    lines.push(`Mood: ${pick(MOOD)}, ${pick(MOOD)}.`);
-    lines.push(`Instrument: ${pick(INSTRUMENT)}.`);
-    lines.push(`Filter: ${pick(FILTER)}.`);
-    lines.push(`Modulation: ${pick(MODULATION)}.`);
-    lines.push(`Texture: ${pick(TEXTURE)}.`);
-    lines.push(`Space: ${pick(SPACE)}.`);
-    lines.push(`Chords: ${pick(CHORDS)}.`);
-    lines.push(`Sequence: ${pick(SEQUENCE)}.`);
-    lines.push(`Groove: ${pick(GROOVE)}.`);
-    lines.push("");
-    lines.push("");
+    tracks.push({
+      number: i,
+      name: randomName(randInt(5, 12)),
+      mood: [pick(MOOD), pick(MOOD)],
+      instrument: pick(INSTRUMENT),
+      filter: pick(FILTER),
+      modulation: pick(MODULATION),
+      texture: pick(TEXTURE),
+      space: pick(SPACE),
+      chords: pick(CHORDS),
+      sequence: pick(SEQUENCE),
+      groove: pick(GROOVE),
+    });
   }
 
-  return lines.join("\n");
+  return { albumTitle, bpm, tracks };
+}
+
+// ── HTML renderer ─────────────────────────────────────────────────────────────
+
+const CSS = `
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1a1a1a;
+    color: #c8c8c8;
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.4;
+    padding: 32px;
+  }
+
+  header {
+    border-bottom: 1px solid #333;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+  }
+
+  h1 {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e8e8e8;
+  }
+
+  .bpm {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #ff6400;
+    font-weight: 500;
+  }
+
+  .tracks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 2px;
+  }
+
+  .track {
+    background: #222;
+    padding: 14px 16px;
+  }
+
+  .track-header {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #2e2e2e;
+  }
+
+  .track-number {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #555;
+    text-transform: uppercase;
+    min-width: 24px;
+  }
+
+  .track-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e8e8e8;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .params {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3px 12px;
+  }
+
+  .param-key {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #555;
+    font-weight: 500;
+    white-space: nowrap;
+    padding-top: 1px;
+  }
+
+  .param-value {
+    font-size: 12px;
+    color: #b0b0b0;
+  }
+
+  .param-value.mood {
+    color: #c8c8c8;
+    font-style: italic;
+  }
+`;
+
+function escapeHtml(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderHtml(score: Score): string {
+  const trackHtml = score.tracks.map(t => `
+    <div class="track">
+      <div class="track-header">
+        <span class="track-number">${t.number.toString().padStart(2, "0")}</span>
+        <span class="track-name">${escapeHtml(t.name)}</span>
+      </div>
+      <div class="params">
+        <span class="param-key">Mood</span>      <span class="param-value mood">${escapeHtml(t.mood[0])}, ${escapeHtml(t.mood[1])}</span>
+        <span class="param-key">Instrument</span><span class="param-value">${escapeHtml(t.instrument)}</span>
+        <span class="param-key">Filter</span>    <span class="param-value">${escapeHtml(t.filter)}</span>
+        <span class="param-key">Modulation</span><span class="param-value">${escapeHtml(t.modulation)}</span>
+        <span class="param-key">Texture</span>   <span class="param-value">${escapeHtml(t.texture)}</span>
+        <span class="param-key">Space</span>     <span class="param-value">${escapeHtml(t.space)}</span>
+        <span class="param-key">Chords</span>    <span class="param-value">${escapeHtml(t.chords)}</span>
+        <span class="param-key">Sequence</span>  <span class="param-value">${escapeHtml(t.sequence)}</span>
+        <span class="param-key">Groove</span>    <span class="param-value">${escapeHtml(t.groove)}</span>
+      </div>
+    </div>`).join("\n");
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(score.albumTitle)}</title>
+  <style>${CSS}</style>
+</head>
+<body>
+  <header>
+    <h1>${escapeHtml(score.albumTitle)}</h1>
+    <span class="bpm">BPM ${escapeHtml(score.bpm)}</span>
+  </header>
+  <div class="tracks">
+${trackHtml}
+  </div>
+</body>
+</html>`;
 }
 
 // ── Cloudflare Worker entry point ─────────────────────────────────────────────
@@ -125,8 +291,8 @@ function generateScore(): string {
 export default {
   async fetch(_request: Request): Promise<Response> {
     const score = generateScore();
-    return new Response(score, {
-      headers: { "Content-Type": "text/plain; charset=utf-8" },
+    return new Response(renderHtml(score), {
+      headers: { "Content-Type": "text/html; charset=utf-8" },
     });
   },
 } satisfies ExportedHandler;
