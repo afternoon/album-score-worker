@@ -5,3 +5,8 @@ compatibility_date = "2026-04-29"
 routes = [
   { pattern = "score.ben2.com", custom_domain = true }
 ]
+
+[observability]
+[observability.logs]
+enabled = false
+invocation_logs = true
