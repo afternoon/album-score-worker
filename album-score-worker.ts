@@ -67,16 +67,26 @@ const MOOD = [
   "Thankful","Tired","Touched","Uncomfortable","Weird",
 ];
 
-const SOURCE     = ["Voice sounds","Guitar sounds","Drone sounds","Drum loops",
-                    "Nature sounds","Piano sounds","Speech","Noise","None","None"];
+const INSTRUMENT = ["Drum machine","Sampler","FM synth","Subtractive synth",
+                    "Granular synth","Wavetable synth","Modular","Bass synth",
+                    "Field recording","An acoustic instrument","Your voice","Noise source",
+                    "A piece of kitchen equipment","A YouTube video","Radio interference",
+                    "A phone call or voicemail","Something you find outside","A broken or malfunctioning device",
+                    "Feedback loop","Contact mic on a household object"];
 const FILTER     = ["Bandpass","Lowpass","Hipass","Notch","None","Chords","Sounds"];
 const MODULATION = ["Audio","Pings","Slow lfo","Sweep","None","Chords","Stepped"];
-const SLOPE      = ["Envelope","Looped","Slow","Fast","None"];
-const RESONANCE  = ["Off","Cusp","Warm","Extreme"];
+const TEXTURE    = ["Sparse","Dense","Evolving slowly","Static","Glitchy",
+                    "Granular","Raw and unprocessed","Heavily layered","Minimal — one sound only"];
+const SPACE      = ["Dry — no reverb or delay","One long tail only","Short tight room",
+                    "Dub delay","Infinite reverb","Slapback","Heavy pre-delay","Gated reverb"];
 const CHORDS     = ["High","Mid","Low","Odd","Major","Slow","Fast",
                     "Smooth","Coarse","None","None"];
 const SEQUENCE   = ["Random","2","3","4","5","6","8","16",
                     "Audio clocked","Chord clocked","None","None"];
+const GROOVE     = ["Straight — no swing","Swing at 54%","Swing at 62%","Off-grid — quantize to 70%",
+                    "Polyrhythm: 3 against 4","Hi-hat carries groove, kick is minimal",
+                    "Kick only on 1","No kick","All percussion from one source"];
+const BPM_RANGE  = ["108–114","118–122","124–128","130–135","138–145","Free — no click"];
 
 // ── Score generator ───────────────────────────────────────────────────────────
 
@@ -86,21 +96,23 @@ function generateScore(): string {
 
   lines.push(albumTitle);
   lines.push("-".repeat(albumTitle.length));
+  lines.push(`BPM: ${pick(BPM_RANGE)}.`);
   lines.push("");
 
-  const trackCount = randInt(5, 11);   // range(1, randint(5,12)) → 1..11
+  const trackCount = randInt(5, 11);
 
   for (let i = 1; i <= trackCount; i++) {
     const trackName = randomName(randInt(5, 12));
     lines.push(`Track ${i}: ${trackName}`);
     lines.push(`Mood: ${pick(MOOD)}, ${pick(MOOD)}.`);
-    lines.push(`Source: ${pick(SOURCE)}.`);
+    lines.push(`Instrument: ${pick(INSTRUMENT)}.`);
     lines.push(`Filter: ${pick(FILTER)}.`);
     lines.push(`Modulation: ${pick(MODULATION)}.`);
-    lines.push(`Slope: ${pick(SLOPE)}.`);
-    lines.push(`Resonance: ${pick(RESONANCE)}.`);
+    lines.push(`Texture: ${pick(TEXTURE)}.`);
+    lines.push(`Space: ${pick(SPACE)}.`);
     lines.push(`Chords: ${pick(CHORDS)}.`);
     lines.push(`Sequence: ${pick(SEQUENCE)}.`);
+    lines.push(`Groove: ${pick(GROOVE)}.`);
     lines.push("");
     lines.push("");
   }
